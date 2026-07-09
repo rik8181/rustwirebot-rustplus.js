@@ -1,6 +1,6 @@
 {
   "name": "@rustwirebot/rustplus.js",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "NodeJS library for controlling Smart Switches and interacting with the Rust+ Companion API. Maintained fork of @liamcottle/rustplus.js, republished by BotForge Studios / RustWire.",
   "main": "rustplus.js",
   "bin": {

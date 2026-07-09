@@ -142,10 +142,15 @@ module.exports = class Client extends EventEmitter {
   }
 
   _onSocketError(error) {
-    // ignore, the close handler takes care of retry
+    // FIX: was completely silent ("ignore, the close handler takes care of
+    // retry") — this made it impossible to tell whether the connection was
+    // failing, retrying, or actually working. Surface it as a proper event
+    // so callers (like the CLI) can log what's actually happening.
+    this.emit('error', error);
   }
 
   _onParserError(error) {
+    this.emit('error', error);
     this._retry();
   }
 

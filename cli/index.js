@@ -205,6 +205,20 @@ async function fcmListen(options) {
     const androidId = config.fcm_credentials.gcm.androidId;
     const securityToken = config.fcm_credentials.gcm.securityToken;
     const client = new PushReceiverClient(androidId, securityToken, []);
+
+    // FIX: previously only ON_DATA_RECEIVED was logged — there was no way to
+    // tell whether the connection ever actually succeeded, failed, or was
+    // silently retrying. Now all of this is visible.
+    client.on('connect', () => {
+        console.log('\x1b[32m%s\x1b[0m', `[${new Date().toLocaleString()}] Connected to FCM — waiting for notifications...`);
+    });
+    client.on('disconnect', () => {
+        console.log('\x1b[33m%s\x1b[0m', `[${new Date().toLocaleString()}] Disconnected — retrying...`);
+    });
+    client.on('error', (err) => {
+        console.log('\x1b[31m%s\x1b[0m', `[${new Date().toLocaleString()}] Connection error: ${err?.message || err}`);
+    });
+
     client.on('ON_DATA_RECEIVED', (data) => {
 
         // generate timestamp
