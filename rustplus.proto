@@ -276,7 +276,7 @@ message AppEntityPayload {
 	message Item {
 		required int32 itemId = 1;
 		required int32 quantity = 2;
-		required bool itemIsBlueprint = 3;
+		optional bool itemIsBlueprint = 3; // FIX: some servers omit this for non-blueprint items; was `required`
 	}
 }
 
@@ -337,8 +337,8 @@ message AppMarker {
 		required int32 currencyId = 3;
 		required int32 costPerItem = 4;
 		required int32 amountInStock = 5;
-		required bool itemIsBlueprint = 6;
-		required bool currencyIsBlueprint = 7;
+		optional bool itemIsBlueprint = 6; // FIX: some servers omit this for non-blueprint items; was `required`
+		optional bool currencyIsBlueprint = 7; // FIX: same as above; was `required`
 		optional float itemCondition = 8;
 		optional float itemConditionMax = 9;
 	}
