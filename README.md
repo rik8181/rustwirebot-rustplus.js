@@ -283,7 +283,7 @@ npx @rustwirebot/rustplus.js --config-file=/path/to/config.json <command>
 If you want to run the latest changes to the CLI tool, you can run it like so:
 
 ```
-git clone https://github.com/YOUR_GITHUB_USERNAME/rustwire-rustplus.js
+git clone https://github.com/rik8181/rustwirebot-rustplus.js
 cd rustplus.js
 npm install
 node cli/index.js <command>

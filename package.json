@@ -1,14 +1,14 @@
 {
   "name": "@rustwirebot/rustplus.js",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "NodeJS library for controlling Smart Switches and interacting with the Rust+ Companion API. Maintained fork of @liamcottle/rustplus.js, republished by BotForge Studios / RustWire.",
   "main": "rustplus.js",
   "bin": {
-    "rustplus": "./cli/index.js"
+    "rustplus": "cli/index.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_GITHUB_USERNAME/rustwire-rustplus.js.git"
+    "url": "git+https://github.com/rik8181/rustwirebot-rustplus.js.git"
   },
   "keywords": [
     "rust",
@@ -29,9 +29,9 @@
   ],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/YOUR_GITHUB_USERNAME/rustwire-rustplus.js/issues"
+    "url": "https://github.com/rik8181/rustwirebot-rustplus.js/issues"
   },
-  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/rustwire-rustplus.js#readme",
+  "homepage": "https://github.com/rik8181/rustwirebot-rustplus.js#readme",
   "dependencies": {
     "axios": "^1.2.2",
     "chrome-launcher": "^0.15.0",
